@@ -1107,6 +1107,11 @@ export default {
     browserFill: '浏览器自动填充',
     browserFillDesc:
       '配合 Chrome/Edge 扩展与本机桥接服务，在已解锁时按网页域名填充账号密码。全程本机通信，无需联网。',
+    browserFillModeLabel: '填充方式',
+    browserFillModeAutomatic: '自动填充',
+    browserFillModeAutomaticDesc: '匹配到账号后自动填入，切换账号时立即更新。',
+    browserFillModeManual: '手动填充',
+    browserFillModeManualDesc: '仅在点击“填充”后写入表单。请使用 1.2.0 或更新版本的浏览器扩展。',
     browserFillStatusRunning: '桥接服务运行中（端口 {port}）',
     browserFillStatusStopped: '桥接服务未运行',
     browserFillStatusLocked: '保险库已锁定，扩展无法填充',

@@ -24,6 +24,7 @@ const SETTINGS_KEYS = {
   clipboardClearSeconds: 'clipboard_clear_seconds',
   quickBarRecentLimit: 'quick_bar_recent_limit',
   browserFillEnabled: 'browser_fill_enabled',
+  browserFillMode: 'browser_fill_mode',
   trashRetentionDays: 'trash_retention_days',
 } as const
 
@@ -96,6 +97,9 @@ export function getSecuritySettings(): SecuritySettings {
     browserFillEnabled:
       (readAccountSetting(SETTINGS_KEYS.browserFillEnabled) ?? String(defaults.browserFillEnabled)) ===
       'true',
+    browserFillMode: parseBrowserFillMode(
+      readAccountSetting(SETTINGS_KEYS.browserFillMode) ?? defaults.browserFillMode,
+    ),
     trashRetentionDays: Number(
       readAccountSetting(SETTINGS_KEYS.trashRetentionDays) ?? defaults.trashRetentionDays,
     ),
@@ -106,6 +110,10 @@ export function getSecuritySettings(): SecuritySettings {
 function parseClipboardDefaultExpiry(raw: string, fallback: SecuritySettings['clipboardDefaultExpiry']): SecuritySettings['clipboardDefaultExpiry'] {
   const value = Number(raw)
   return value === 0 || value === 30 || value === 300 || value === 900 || value === 1800 ? value : fallback
+}
+
+function parseBrowserFillMode(raw: string): SecuritySettings['browserFillMode'] {
+  return raw === 'manual' ? 'manual' : 'automatic'
 }
 
 export function updateSecuritySettings(partial: Partial<SecuritySettings>): SecuritySettings {
@@ -151,6 +159,7 @@ export function updateSecuritySettings(partial: Partial<SecuritySettings>): Secu
   setSetting(SETTINGS_KEYS.clipboardClearSeconds, String(next.clipboardClearSeconds))
   setSetting(SETTINGS_KEYS.quickBarRecentLimit, String(next.quickBarRecentLimit))
   setSetting(SETTINGS_KEYS.browserFillEnabled, String(next.browserFillEnabled))
+  setSetting(SETTINGS_KEYS.browserFillMode, next.browserFillMode)
   setSetting(SETTINGS_KEYS.trashRetentionDays, String(next.trashRetentionDays))
   updateMachineSettings(app.getPath('userData'), {
     launchAtLoginEnabled: next.launchAtLoginEnabled,

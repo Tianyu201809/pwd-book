@@ -272,6 +272,8 @@ export interface SecuritySettings {
   notesManagerAccelerator: string
   /** 浏览器扩展自动填充（本机 Native Messaging，无出站网络） */
   browserFillEnabled: boolean
+  /** 浏览器填充触发方式 */
+  browserFillMode: 'automatic' | 'manual'
   /** 回收站条目保留天数，过期后彻底删除 */
   trashRetentionDays: number
   /** 系统登录后自动启动应用 */

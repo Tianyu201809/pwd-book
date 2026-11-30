@@ -58,4 +58,27 @@ describe('settingsService', () => {
       expect(call[1]).not.toHaveProperty('autoLockMinutes')
     }
   })
+
+  it('defaults browser fill mode to automatic when no value is stored', async () => {
+    const { getSecuritySettings } = await import('./settingsService')
+
+    expect(getSecuritySettings().browserFillMode).toBe('automatic')
+  })
+
+  it('persists manual browser fill mode without changing the bridge switch', async () => {
+    const { getSecuritySettings, updateSecuritySettings } = await import('./settingsService')
+
+    updateSecuritySettings({ browserFillMode: 'manual' })
+
+    expect(values.get('browser_fill_mode')).toBe('manual')
+    expect(getSecuritySettings().browserFillMode).toBe('manual')
+    expect(getSecuritySettings().browserFillEnabled).toBe(false)
+  })
+
+  it('falls back to automatic for an unsupported stored browser fill mode', async () => {
+    values.set('browser_fill_mode', 'sometimes')
+    const { getSecuritySettings } = await import('./settingsService')
+
+    expect(getSecuritySettings().browserFillMode).toBe('automatic')
+  })
 })

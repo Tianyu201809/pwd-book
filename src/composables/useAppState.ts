@@ -79,6 +79,7 @@ const securitySettings = ref<SecuritySettings>({
   clipboardClearSeconds: 30,
   closeWindowAction: 'ask',
   browserFillEnabled: false,
+  browserFillMode: 'automatic',
   quickBarEnabled: true,
   quickBarAccelerator: 'Alt+Shift+P',
   quickBarRecentLimit: 5,

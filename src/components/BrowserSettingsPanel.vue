@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookOpen, Globe, KeyRound, PlugZap, ShieldCheck } from 'lucide-vue-next'
-import { UiButton, UiCard, UiInput, UiSwitch } from '@/components/ui'
+import { UiButton, UiCard, UiInput, UiSelect, UiSwitch } from '@/components/ui'
 import BrowserExtensionGuideModal from '@/components/browser/BrowserExtensionGuideModal.vue'
 import { useAppState } from '@/composables/useAppState'
 import { useToast } from '@/composables/useToast'
@@ -23,6 +23,16 @@ const extensionsPageHint = ref('')
 const setupMessage = ref('')
 
 const fillEnabled = computed(() => securitySettings.value.browserFillEnabled)
+const fillMode = computed(() => securitySettings.value.browserFillMode)
+const fillModeDescription = computed(() =>
+  fillMode.value === 'manual'
+    ? t('settings.browserFillModeManualDesc')
+    : t('settings.browserFillModeAutomaticDesc'),
+)
+const fillModeOptions = computed(() => [
+  { value: 'automatic', label: t('settings.browserFillModeAutomatic') },
+  { value: 'manual', label: t('settings.browserFillModeManual') },
+])
 
 const bridgeStatusText = computed(() => {
   const status = bridgeStatus.value
@@ -45,6 +55,11 @@ const registrationLabel = computed(() => {
 async function onBrowserFillEnabledChange(enabled: boolean): Promise<void> {
   await updateSecuritySettings({ browserFillEnabled: enabled })
   await refreshBridgeStatus()
+}
+
+async function onBrowserFillModeChange(mode: string): Promise<void> {
+  if (mode !== 'automatic' && mode !== 'manual') return
+  await updateSecuritySettings({ browserFillMode: mode })
 }
 
 async function refreshBridgeStatus(): Promise<void> {
@@ -172,6 +187,28 @@ watch(fillEnabled, () => {
         <UiSwitch
           :model-value="fillEnabled"
           @update:model-value="onBrowserFillEnabledChange"
+        />
+      </div>
+    </UiCard>
+
+    <UiCard
+      v-if="fillEnabled"
+      class="settings-card"
+    >
+      <div class="mode-row">
+        <div>
+          <p class="row-title">
+            {{ t('settings.browserFillModeLabel') }}
+          </p>
+          <p class="row-desc">
+            {{ fillModeDescription }}
+          </p>
+        </div>
+        <UiSelect
+          :model-value="fillMode"
+          class="mode-select"
+          :options="fillModeOptions"
+          @update:model-value="onBrowserFillModeChange"
         />
       </div>
     </UiCard>
@@ -380,6 +417,20 @@ watch(fillEnabled, () => {
 .power-card {
   overflow: hidden;
   border-color: color-mix(in srgb, #0284c7 22%, var(--border-default));
+}
+
+.mode-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 200px);
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+@media (max-width: 520px) {
+  .mode-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .power-row {

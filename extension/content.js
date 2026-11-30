@@ -165,6 +165,7 @@ function createPrimaryButton(label, onClick) {
 let scanTimer = null
 let lastMatchSignature = ''
 let lastAutoFilledSignature = ''
+let lastFillMode = ''
 
 function shouldAutoFill({ signature, lastAutoFilledSignature, uiExists, exactPageMatch }) {
   if (!exactPageMatch) return false
@@ -227,6 +228,7 @@ function removeUi() {
   document.getElementById(ROOT_ID)?.remove()
   lastMatchSignature = ''
   lastAutoFilledSignature = ''
+  lastFillMode = ''
 }
 
 function matchSignature(matches, pageUrl) {
@@ -254,18 +256,23 @@ function shouldIgnoreMutation(record) {
   return false
 }
 
-function createUi(matches, pageUrl) {
+function createUi(matches, pageUrl, fillMode = 'automatic') {
   const signature = matchSignature(matches, pageUrl)
   if (!matches.length) {
     removeUi()
     return
   }
-  if (signature === lastMatchSignature && document.getElementById(ROOT_ID)) {
+  if (
+    signature === lastMatchSignature &&
+    fillMode === lastFillMode &&
+    document.getElementById(ROOT_ID)
+  ) {
     return
   }
 
   removeUi()
   lastMatchSignature = signature
+  lastFillMode = fillMode
 
   const root = document.createElement('div')
   root.id = ROOT_ID
@@ -278,13 +285,15 @@ function createUi(matches, pageUrl) {
   root.appendChild(createHeader(root))
   root.appendChild(actions)
 
-  const fillOne = async (entryId) => {
+  const fillOne = async (entryId, fillTrigger) => {
     const res = await chrome.runtime.sendMessage({
       action: 'getCredential',
+      fillTrigger,
       entryId,
       pageUrl,
     })
     if (!res?.ok) {
+      if (res?.error === 'BROWSER_FILL_REQUIRES_CLICK') return
       alert(res?.error || 'Fill failed')
       return
     }
@@ -301,7 +310,7 @@ function createUi(matches, pageUrl) {
   if (matches.length === 1) {
     const label = matches[0].title || matches[0].username || '登录'
     actions.appendChild(
-      createPrimaryButton(`填充 · ${label}`, () => void fillOne(selectedId)),
+      createPrimaryButton(`填充 · ${label}`, () => void fillOne(selectedId, 'explicit')),
     )
   } else {
     const picker = document.createElement('div')
@@ -339,7 +348,9 @@ function createUi(matches, pageUrl) {
         toggleLabel.textContent = formatMatchTitle(m)
         menu.hidden = true
         picker.classList.remove('is-open')
-        void fillOne(selectedId)
+        // A page may still be showing the mode returned by an earlier scan.
+        // The desktop bridge checks the current mode before reading credentials.
+        void fillOne(selectedId, 'automatic')
       })
       menu.appendChild(item)
     }
@@ -363,7 +374,7 @@ function createUi(matches, pageUrl) {
     actions.appendChild(picker)
     actions.appendChild(
       createPrimaryButton('填充', () => {
-        if (selectedId) void fillOne(selectedId)
+        if (selectedId) void fillOne(selectedId, 'explicit')
       }),
     )
   }
@@ -375,6 +386,7 @@ function createUi(matches, pageUrl) {
   clampUiPosition(root)
 
   if (
+    fillMode !== 'manual' &&
     shouldAutoFill({
       signature,
       lastAutoFilledSignature,
@@ -383,7 +395,7 @@ function createUi(matches, pageUrl) {
     })
   ) {
     lastAutoFilledSignature = signature
-    void fillOne(selectedId)
+    void fillOne(selectedId, 'automatic')
   }
 }
 
@@ -404,7 +416,7 @@ async function scan() {
     return
   }
   const matches = res.data?.matches ?? []
-  createUi(matches, pageUrl)
+  createUi(matches, pageUrl, res.data?.fillMode ?? 'automatic')
 }
 
 function scheduleScan() {

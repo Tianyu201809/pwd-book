@@ -91,10 +91,10 @@ sequenceDiagram
 
 | 文件 | 说明 |
 |------|------|
-| `manifest.json` | MV3；`nativeMessaging`、`activeTab`、`tabs`、`content_scripts`；**v1.46.0** 增加 `icons` 与 `action.default_icon`；**v1.49.0** 扩展版本 1.1.0，增加 `tabs` 以读取当前页标题和网址；**v1.49.1** 扩展版本 1.1.1，修复表单靠改 `style` 显示时无填充条 |
+| `manifest.json` | MV3；`nativeMessaging`、`activeTab`、`tabs`、`content_scripts`；**v1.46.0** 增加 `icons` 与 `action.default_icon`；**v1.49.0** 扩展版本 1.1.0，增加 `tabs` 以读取当前页标题和网址；**v1.49.1** 扩展版本 1.1.1，修复表单靠改 `style` 显示时无填充条；扩展版本 1.2.0 支持手动填充 |
 | `icons/` | 扩展工具栏与弹窗图标 16 / 32 / 48 / 128（**v1.46.0**，与桌面应用同一套图标资源） |
 | `background.js` | `connectNative('com.pwdbook.app')` 转发 |
-| `content.js` | 检测表单、PwdBook 填充条、自定义账号下拉（避免原生 select 触发 MutationObserver 重建）；**v1.15.0** 填充条拖拽与收起；**v1.17.0** `isVisibleFillInput`、受控输入框 `value` setter；**v1.49.1** 属性变更重扫、`localStorage` 容错读写；匹配后自动填充，切换账号立刻覆盖，填充成功后不拆条 |
+| `content.js` | 检测表单、PwdBook 填充条、自定义账号下拉（避免原生 select 触发 MutationObserver 重建）；**v1.15.0** 填充条拖拽与收起；**v1.17.0** `isVisibleFillInput`、受控输入框 `value` setter；**v1.49.1** 属性变更重扫、`localStorage` 容错读写；按全局填充模式控制自动填入与账号切换行为 |
 | `content.css` | 填充条布局与交互样式（**v1.15.0** 收起态、拖拽光标） |
 | `popup.js` | 连接状态（已连接 / 锁定 / BRIDGE_NOT_RUNNING 等）；**v1.49.0** 快捷添加卡片 |
 | `popup.html` / `popup.css` | 弹窗页头品牌标识（**v1.46.0** 由内联 SVG 改为 `icons/icon-48.png`，显示 24px）；**v1.49.0** 快捷添加入口与表单卡片 |
@@ -112,8 +112,12 @@ sequenceDiagram
 | **收起** | 标题栏右侧按钮（`.pwdbook-collapse-btn`）切换 `is-collapsed`；收起后隐藏标题文字与填充操作区，仅保留图标与展开按钮 |
 | **持久化** | 同站点 `localStorage`：`pwdbook-ui-collapsed`（`'1'` / `'0'`）；重建 UI（如匹配条目变化）时 `applyUiPreferences` 恢复状态。**v1.49.1** 起经 `storageGet` / `storageSet` 容错读写，存储不可用（沙箱 / opaque origin）时仅跳过偏好，不影响填充 |
 | **自动填充** | v1.54.0 起仅当条目完整地址（协议、主机、路径、查询参数和哈希路由）与当前页面一致时自动填充；同主机的其他条目仍列在填充条中供手动选择。哈希路由变化会重建填充条并重新判断 |
-| **切换账号** | 下拉选中另一条目后立刻填充并覆盖；不必再点「填充」 |
+| **切换账号** | 自动模式下，选中另一条目后立刻填充；手动模式下只更新选中账号 |
+| **手动模式** | 仍显示匹配账号和填充条；首次匹配与切换账号不写入表单，点击「填充」才读取凭据并填入 |
+| **模式切换** | 模式全局保存。桌面端在读取凭据前检查当前模式，因此切换后也能保护已打开页面。手动模式只接受带 `fillTrigger: explicit` 的请求，旧扩展需要更新并刷新已打开的页面 |
 | **填充按钮** | 保留为补救：自动填失败或密码框晚出现时可再点；成功后条留在页面 |
+| **手动模式** | 仍显示匹配账号和填充条；首次匹配与切换账号不写入表单，点击「填充」才读取凭据并填入 |
+| **模式切换** | 模式全局保存。桌面端在读取凭据前检查当前模式，因此切换后也能保护已打开页面。手动模式只接受带 `fillTrigger: explicit` 的请求，旧扩展需要重新加载新版并刷新已打开的页面 |
 
 样式见 [`content.css`](../../extension/content.css)（`.pwdbook-header`、`.is-collapsed`、`.is-dragging`）。修改 content script 后须在 `chrome://extensions` **重新加载** 扩展。
 
@@ -157,6 +161,7 @@ sequenceDiagram
 | Key | 说明 |
 |-----|------|
 | `browser_fill_enabled` | 是否开启桥接（`SecuritySettings.browserFillEnabled`） |
+| `browser_fill_mode` | 填充模式：`automatic` / `manual`；旧设置缺少此键时默认为 `automatic` |
 | `browser_extension_id` | 上次注册使用的扩展 ID |
 
 见 [database-schema.md](./database-schema.md)。

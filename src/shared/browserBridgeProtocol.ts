@@ -11,6 +11,7 @@ export interface BridgeRequest {
   token: string
   pageUrl?: string
   entryId?: string
+  fillTrigger?: 'automatic' | 'explicit'
   entry?: BridgeCreateEntryInput
 }
 
@@ -19,6 +20,11 @@ export interface BridgeLoginMatch {
   title: string
   username: string
   exactPageMatch: boolean
+}
+
+export interface BridgeMatchLoginsData {
+  matches: BridgeLoginMatch[]
+  fillMode: 'automatic' | 'manual'
 }
 
 export interface BridgeResponse {

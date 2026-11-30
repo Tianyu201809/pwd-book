@@ -1109,6 +1109,11 @@ export default {
     browserFill: 'Browser autofill',
     browserFillDesc:
       'Works with the Chrome/Edge extension and a local bridge while unlocked. Fills by site hostname. Local-only; no network required.',
+    browserFillModeLabel: 'Fill behavior',
+    browserFillModeAutomatic: 'Automatic fill',
+    browserFillModeAutomaticDesc: 'Fill after a matching account is found and update the form when you switch accounts.',
+    browserFillModeManual: 'Manual fill',
+    browserFillModeManualDesc: 'Fill forms only when you click Fill. Requires browser extension 1.2.0 or later.',
     browserFillStatusRunning: 'Bridge running (port {port})',
     browserFillStatusStopped: 'Bridge not running',
     browserFillStatusLocked: 'Vault is locked; extension cannot fill',

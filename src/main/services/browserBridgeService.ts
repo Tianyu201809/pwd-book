@@ -7,6 +7,7 @@ import type {
   BridgeCategoryOption,
   BridgeCreateEntryData,
   BridgeCredentialData,
+  BridgeMatchLoginsData,
   BridgeRequest,
   BridgeResponse,
   BridgeStatusData,
@@ -66,7 +67,8 @@ function removeBridgeConfig(): void {
 }
 
 function handleBridgeRequest(req: BridgeRequest): BridgeResponse {
-  if (!getSecuritySettings().browserFillEnabled) {
+  const settings = getSecuritySettings()
+  if (!settings.browserFillEnabled) {
     return { ok: false, error: ErrorCode.BROWSER_BRIDGE_DISABLED }
   }
   if (!bridgeToken || req.token !== bridgeToken) {
@@ -92,9 +94,16 @@ function handleBridgeRequest(req: BridgeRequest): BridgeResponse {
       if (!pageUrl) {
         return { ok: false, error: ErrorCode.INVALID_PAGE_URL }
       }
-      return { ok: true, data: { matches: matchLoginsForPage(pageUrl) } }
+      const data: BridgeMatchLoginsData = {
+        matches: matchLoginsForPage(pageUrl),
+        fillMode: settings.browserFillMode,
+      }
+      return { ok: true, data }
     }
     case 'getCredential': {
+      if (settings.browserFillMode === 'manual' && req.fillTrigger !== 'explicit') {
+        return { ok: false, error: ErrorCode.BROWSER_FILL_REQUIRES_CLICK }
+      }
       if (!isUnlocked()) {
         return { ok: false, error: ErrorCode.VAULT_LOCKED }
       }

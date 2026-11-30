@@ -21,6 +21,7 @@ const DEFAULT_SETTINGS: SecuritySettings = {
   notesManagerShortcutEnabled: true,
   notesManagerAccelerator: DEFAULT_ACCELERATORS.notes,
   browserFillEnabled: false,
+  browserFillMode: 'automatic',
   trashRetentionDays: 30,
   launchAtLoginEnabled: false,
 }
