@@ -122,6 +122,7 @@
 | `notes_manager_shortcut_enabled` | 便签管理窗口全局快捷键开关（**v1.39.0**，默认 `true`） |
 | `notes_manager_accelerator` | 便签管理窗口快捷键，默认 `Alt+Shift+N`（**v1.39.0**；**v1.43.0** 可录制更换） |
 | `browser_fill_enabled` | 浏览器自动填充桥接开关（v1.6.0） |
+| `browser_fill_mode` | 全局填充模式：`automatic` / `manual`；旧设置缺少此键时默认为自动填充（v1.57.0） |
 | `attachment_deletion_tombstones` | JSON：`Record<attachmentId, deletedAt>`，同步删除合并用（v1.22.0） |
 | `browser_extension_id` | 上次注册的 Chrome 扩展 ID（32 位 a–p） |
 | `sidebar_category_order` | JSON：`string[]`，含 `all`、`favorite` 及自定义分类 id |

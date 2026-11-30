@@ -91,7 +91,7 @@ sequenceDiagram
 
 | 文件 | 说明 |
 |------|------|
-| `manifest.json` | MV3；`nativeMessaging`、`activeTab`、`tabs`、`content_scripts`；**v1.46.0** 增加 `icons` 与 `action.default_icon`；**v1.49.0** 扩展版本 1.1.0，增加 `tabs` 以读取当前页标题和网址；**v1.49.1** 扩展版本 1.1.1，修复表单靠改 `style` 显示时无填充条；扩展版本 1.2.0 支持手动填充 |
+| `manifest.json` | MV3；`nativeMessaging`、`activeTab`、`tabs`、`content_scripts`；**v1.46.0** 增加 `icons` 与 `action.default_icon`；**v1.49.0** 扩展版本 1.1.0，增加 `tabs` 以读取当前页标题和网址；**v1.49.1** 扩展版本 1.1.1，修复表单靠改 `style` 显示时无填充条；**v1.57.0** 扩展版本 1.2.0 支持手动填充 |
 | `icons/` | 扩展工具栏与弹窗图标 16 / 32 / 48 / 128（**v1.46.0**，与桌面应用同一套图标资源） |
 | `background.js` | `connectNative('com.pwdbook.app')` 转发 |
 | `content.js` | 检测表单、PwdBook 填充条、自定义账号下拉（避免原生 select 触发 MutationObserver 重建）；**v1.15.0** 填充条拖拽与收起；**v1.17.0** `isVisibleFillInput`、受控输入框 `value` setter；**v1.49.1** 属性变更重扫、`localStorage` 容错读写；按全局填充模式控制自动填入与账号切换行为 |
@@ -126,6 +126,7 @@ sequenceDiagram
 [`BrowserSettingsPanel.vue`](../../src/components/BrowserSettingsPanel.vue)（**设置 → 浏览器**，**v1.33.0** 从安全页拆出）：
 
 - 开关 `browserFillEnabled` → `settingsService` + `syncBrowserBridge()`
+- **填充方式**（v1.57.0）：自动 / 手动全局切换，保存于账号设置；手动模式保留填充条与账号选择，只在点击「填充」时写入。桥接在返回凭据前按当前设置校验，旧标签页也不能因旧模式数据触发自动填充。浏览器扩展需更新至 1.2.0。
 - **「安装向导」**（**v1.17.0**）→ `BrowserExtensionGuideModal`：6 步（开启开关 → 安装扩展 → 复制 ID → 注册 Host → 重启浏览器 → 解锁使用）；步骤 4 要求 `nativeHostInfo.registered` 才可下一步；`BrowserExtensionGuideVisual` 提供每步示意图。
 - 扩展 ID 输入 + **「注册到 Chrome / Edge」** → IPC `browser:register-native-host`
 - **「打开扩展管理页」** → IPC `shell:open-extensions-page` → [`openBrowserExtensionsPage`](../../src/main/services/browserLaunchService.ts)：Windows 下按已安装浏览器与默认浏览器选择 URL，**写入剪贴板**并返回 `{ copiedUrl }`；Toast 提示用户切换到浏览器粘贴。
