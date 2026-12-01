@@ -269,7 +269,7 @@ export default {
         },
         utilities: {
           title: 'Left toolbar',
-          body: 'The far-left vertical rail has Toolbox and Manage (categories/tags) at the top, with Trash and Settings at the bottom. Hover for labels. Toolbox and Manage open menus to the right.',
+          body: 'Open the password generator, password health, clipboard, and notes directly from the far-left rail. Category and tag management sits below them, with Trash and Settings at the bottom. Hover over an icon to see its label.',
         },
       },
       entries: {
@@ -292,8 +292,8 @@ export default {
       },
       tools: {
         utilities: {
-          title: 'Toolbox',
-          body: 'Open Toolbox near the top of the far-left rail for the password generator, health check, clipboard, and other utilities. Its menu opens to the right.',
+          title: 'Tool shortcuts',
+          body: 'Open the password generator, password health, and clipboard directly from the far-left rail. Hover over an icon to see its label.',
         },
         passwordGen: {
           title: 'Password generator',

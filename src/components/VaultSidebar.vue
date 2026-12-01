@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Search, Plus, Pencil, Trash2, Box, Layers, FolderOpen, Settings, Sparkles, ShieldAlert, Hash, ArchiveRestore, Clipboard, StickyNote } from 'lucide-vue-next'
+import { Search, Plus, Pencil, Trash2, Layers, FolderOpen, Settings, Sparkles, HeartPulse, Hash, ArchiveRestore, Clipboard, StickyNote } from 'lucide-vue-next'
 import PanelEdge from '@/components/PanelEdge.vue'
 import PanelContentMotion from '@/components/PanelContentMotion.vue'
 import CategoryManagePanel from '@/components/CategoryManagePanel.vue'
@@ -124,7 +124,6 @@ const { isAnimalIsland } = useTheme()
 const categorySearchQuery = ref('')
 const categoryManagePanelRef = ref<InstanceType<typeof CategoryManagePanel> | null>(null)
 const tagManagePanelRef = ref<InstanceType<typeof TagManagePanel> | null>(null)
-const showToolboxMenu = ref(false)
 const showManageMenu = ref(false)
 const sidebarNavRef = ref<HTMLElement | null>(null)
 const dragFromIndex = ref<number | null>(null)
@@ -267,19 +266,11 @@ async function confirmDeleteCategory(): Promise<void> {
 }
 
 function closeFooterMenus(): void {
-  showToolboxMenu.value = false
   showManageMenu.value = false
-}
-
-function toggleToolboxMenu(event: MouseEvent): void {
-  event.stopPropagation()
-  showManageMenu.value = false
-  showToolboxMenu.value = !showToolboxMenu.value
 }
 
 function toggleManageMenu(event: MouseEvent): void {
   event.stopPropagation()
-  showToolboxMenu.value = false
   showManageMenu.value = !showManageMenu.value
 }
 
@@ -334,12 +325,8 @@ function isProductTourActive(): boolean {
 
 function onTourPrepare(event: Event): void {
   const action = (event as CustomEvent<{ action: TourPrepareAction }>).detail?.action
-  if (action === 'expand-utilities' || action === 'expand-toolbox') {
-    showManageMenu.value = false
-    showToolboxMenu.value = true
-  }
+  if (action === 'expand-utilities' || action === 'expand-toolbox') showManageMenu.value = false
   if (action === 'expand-manage') {
-    showToolboxMenu.value = false
     showManageMenu.value = true
   }
   if (action === 'collapse-footer-menus') {
@@ -673,76 +660,65 @@ onBeforeUnmount(() => {
               <div class="sidebar-footer-slot">
                 <button
                   type="button"
-                  class="sidebar-icon-btn sidebar-icon-btn--toolbox"
-                  :class="{ 'sidebar-icon-btn--active': showToolboxMenu }"
-                  data-tour="sidebar-toolbox"
-                  :data-tip="t('tools.toolbox')"
-                  :aria-label="t('tools.toolbox')"
-                  :aria-expanded="showToolboxMenu"
-                  @click="toggleToolboxMenu"
+                  class="sidebar-icon-btn sidebar-icon-btn--gen"
+                  data-tour="tool-password-gen"
+                  :data-tip="t('tools.passwordGenTitle')"
+                  :aria-label="t('tools.passwordGenTitle')"
+                  @click="handleToolPasswordGen"
                 >
-                  <Box
-                    :size="16"
+                  <Sparkles
+                    :size="17"
                     :stroke-width="1.75"
                   />
                 </button>
-                <Transition name="sidebar-footer-popover">
-                  <div
-                    v-if="showToolboxMenu"
-                    class="sidebar-footer-popover sidebar-footer-popover--menu"
-                    data-tour="sidebar-toolbox-panel"
-                    @click.stop
-                  >
-                    <button
-                      type="button"
-                      class="sidebar-menu-item sidebar-menu-item--gen"
-                      data-tour="tool-password-gen"
-                      @click="handleToolPasswordGen"
-                    >
-                      <Sparkles
-                        :size="14"
-                        :stroke-width="1.75"
-                      />
-                      <span class="sidebar-menu-item-label">{{ t('tools.passwordGenTitle') }}</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="sidebar-menu-item sidebar-menu-item--health"
-                      data-tour="tool-password-health"
-                      @click="handleToolPasswordHealth"
-                    >
-                      <ShieldAlert
-                        :size="14"
-                        :stroke-width="1.75"
-                      />
-                      <span class="sidebar-menu-item-label">{{ t('tools.passwordHealth.title') }}</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="sidebar-menu-item sidebar-menu-item--clipboard"
-                      data-tour="tool-clipboard"
-                      @click="handleToolClipboard"
-                    >
-                      <Clipboard
-                        :size="14"
-                        :stroke-width="1.75"
-                      />
-                      <span class="sidebar-menu-item-label">{{ t('tools.clipboardTitle') }}</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="sidebar-menu-item sidebar-menu-item--notes"
-                      data-tour="tool-notes"
-                      @click="handleToolNotes"
-                    >
-                      <StickyNote
-                        :size="14"
-                        :stroke-width="1.75"
-                      />
-                      <span class="sidebar-menu-item-label">{{ t('notes.title') }}</span>
-                    </button>
-                  </div>
-                </Transition>
+              </div>
+
+              <div class="sidebar-footer-slot">
+                <button
+                  type="button"
+                  class="sidebar-icon-btn sidebar-icon-btn--health"
+                  data-tour="tool-password-health"
+                  :data-tip="t('tools.passwordHealth.title')"
+                  :aria-label="t('tools.passwordHealth.title')"
+                  @click="handleToolPasswordHealth"
+                >
+                  <HeartPulse
+                    :size="17"
+                    :stroke-width="1.75"
+                  />
+                </button>
+              </div>
+
+              <div class="sidebar-footer-slot">
+                <button
+                  type="button"
+                  class="sidebar-icon-btn sidebar-icon-btn--clipboard"
+                  data-tour="tool-clipboard"
+                  :data-tip="t('tools.clipboardTitle')"
+                  :aria-label="t('tools.clipboardTitle')"
+                  @click="handleToolClipboard"
+                >
+                  <Clipboard
+                    :size="17"
+                    :stroke-width="1.75"
+                  />
+                </button>
+              </div>
+
+              <div class="sidebar-footer-slot">
+                <button
+                  type="button"
+                  class="sidebar-icon-btn sidebar-icon-btn--notes"
+                  data-tour="tool-notes"
+                  :data-tip="t('notes.title')"
+                  :aria-label="t('notes.title')"
+                  @click="handleToolNotes"
+                >
+                  <StickyNote
+                    :size="17"
+                    :stroke-width="1.75"
+                  />
+                </button>
               </div>
 
               <div class="sidebar-footer-slot">
@@ -1180,10 +1156,6 @@ onBeforeUnmount(() => {
   background: color-mix(in srgb, var(--accent-muted) 55%, transparent);
 }
 
-.sidebar-icon-btn--toolbox {
-  color: #7c3aed;
-}
-
 .sidebar-icon-btn--manage {
   color: #0d9488;
 }
@@ -1202,6 +1174,14 @@ onBeforeUnmount(() => {
 
 .sidebar-icon-btn--health {
   color: #059669;
+}
+
+.sidebar-icon-btn--clipboard {
+  color: #0891b2;
+}
+
+.sidebar-icon-btn--notes {
+  color: #d88924;
 }
 
 .sidebar-icon-btn--trash {

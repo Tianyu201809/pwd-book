@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowLeft, ShieldAlert, Copy } from 'lucide-vue-next'
+import { ArrowLeft, HeartPulse, Copy } from 'lucide-vue-next'
 import { useAppState } from '@/composables/useAppState'
 import { showToast } from '@/composables/useToast'
 import { analyzePasswordHealth } from '@/shared/passwordHealth'
@@ -49,7 +49,7 @@ async function copyEntryTitle(title: string): Promise<void> {
 
         <div class="tool-sidebar-hero">
           <div class="tool-hero-icon tool-hero-icon--health">
-            <ShieldAlert
+            <HeartPulse
               :size="22"
               :stroke-width="1.5"
             />

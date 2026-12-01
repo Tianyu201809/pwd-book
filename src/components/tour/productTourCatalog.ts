@@ -153,7 +153,7 @@ export const PRODUCT_TOURS: ProductTourDefinition[] = [
     steps: [
       {
         id: 'utilities',
-        target: '[data-tour="sidebar-toolbox"]',
+        target: '[data-tour="sidebar-utilities"]',
         titleKey: 'productTour.steps.tools.utilities.title',
         bodyKey: 'productTour.steps.tools.utilities.body',
         placement: 'top',
@@ -164,7 +164,6 @@ export const PRODUCT_TOURS: ProductTourDefinition[] = [
       {
         id: 'password-gen',
         target: '[data-tour="tool-password-gen"]',
-        fallbackTarget: '[data-tour="sidebar-toolbox-panel"]',
         titleKey: 'productTour.steps.tools.passwordGen.title',
         bodyKey: 'productTour.steps.tools.passwordGen.body',
         placement: 'top',
@@ -176,7 +175,6 @@ export const PRODUCT_TOURS: ProductTourDefinition[] = [
       {
         id: 'password-health',
         target: '[data-tour="tool-password-health"]',
-        fallbackTarget: '[data-tour="sidebar-toolbox-panel"]',
         titleKey: 'productTour.steps.tools.passwordHealth.title',
         bodyKey: 'productTour.steps.tools.passwordHealth.body',
         placement: 'top',
@@ -188,7 +186,6 @@ export const PRODUCT_TOURS: ProductTourDefinition[] = [
       {
         id: 'clipboard',
         target: '[data-tour="tool-clipboard"]',
-        fallbackTarget: '[data-tour="sidebar-toolbox-panel"]',
         titleKey: 'productTour.steps.tools.clipboard.title',
         bodyKey: 'productTour.steps.tools.clipboard.body',
         placement: 'top',
