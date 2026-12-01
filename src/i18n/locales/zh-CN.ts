@@ -392,9 +392,9 @@ export default {
   },
   account: {
     title: '账号',
-    current: '当前账号',
+    current: '账号',
     newAccount: '新建账号',
-    name: '账号名称',
+    name: '名称',
     switch: '切换账号',
     switchHint: '锁定后回到锁屏，再选择其他账号',
     switchAction: '锁定并切换',
