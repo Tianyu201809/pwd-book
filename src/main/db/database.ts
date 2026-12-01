@@ -1,4 +1,3 @@
-import { app } from 'electron'
 import fs from 'fs'
 import path from 'path'
 import initSqlJs, { type Database, type SqlJsStatic } from 'sql.js'

@@ -569,7 +569,6 @@ export function registerIpcHandlers(): void {
     wrap(() => {
       ensureUnlocked()
       if (!input.title?.trim()) throw appError(ErrorCode.TITLE_REQUIRED)
-      if (!input.password) throw appError(ErrorCode.PASSWORD_REQUIRED)
       return createEntry(input)
     }),
   )
@@ -580,7 +579,6 @@ export function registerIpcHandlers(): void {
       wrap(() => {
         ensureUnlocked()
         if (!payload.input.title?.trim()) throw appError(ErrorCode.TITLE_REQUIRED)
-        if (!payload.input.password) throw appError(ErrorCode.PASSWORD_REQUIRED)
         return updateEntry(payload.id, payload.input)
       }),
   )

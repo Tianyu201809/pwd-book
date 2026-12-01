@@ -126,12 +126,6 @@ async function submitEntry() {
     titleInput.focus()
     return
   }
-  if (!payload.password) {
-    showAddError(formatError('PASSWORD_REQUIRED'))
-    passwordInput.focus()
-    return
-  }
-
   addSubmit.disabled = true
   addSubmit.textContent = '添加中…'
   try {

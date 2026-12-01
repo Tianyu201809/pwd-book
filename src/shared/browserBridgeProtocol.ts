@@ -20,6 +20,7 @@ export interface BridgeLoginMatch {
   title: string
   username: string
   exactPageMatch: boolean
+  hasPassword: boolean
 }
 
 export interface BridgeMatchLoginsData {

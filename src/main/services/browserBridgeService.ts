@@ -144,7 +144,6 @@ function handleBridgeRequest(req: BridgeRequest): BridgeResponse {
       const title = input?.title?.trim() ?? ''
       const password = input?.password ?? ''
       if (!title) return { ok: false, error: ErrorCode.TITLE_REQUIRED }
-      if (!password) return { ok: false, error: ErrorCode.PASSWORD_REQUIRED }
       if (title.length > 200) return { ok: false, error: ErrorCode.TITLE_TOO_LONG }
       if (password.length > 1024) return { ok: false, error: ErrorCode.PASSWORD_TOO_LONG }
       const url = input?.url?.trim() ?? ''

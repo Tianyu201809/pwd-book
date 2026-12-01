@@ -167,7 +167,8 @@ let lastMatchSignature = ''
 let lastAutoFilledSignature = ''
 let lastFillMode = ''
 
-function shouldAutoFill({ signature, lastAutoFilledSignature, uiExists, exactPageMatch }) {
+function shouldAutoFill({ signature, lastAutoFilledSignature, uiExists, exactPageMatch, hasPassword }) {
+  if (!hasPassword) return false
   if (!exactPageMatch) return false
   if (!signature) return false
   if (!uiExists) return true
@@ -392,6 +393,7 @@ function createUi(matches, pageUrl, fillMode = 'automatic') {
       lastAutoFilledSignature,
       uiExists: Boolean(document.getElementById(ROOT_ID)),
       exactPageMatch: Boolean(exactPageMatch),
+      hasPassword: Boolean(exactPageMatch?.hasPassword),
     })
   ) {
     lastAutoFilledSignature = signature

@@ -9,6 +9,7 @@ describe('shouldAutoFill', () => {
         lastAutoFilledSignature: '',
         uiExists: true,
         exactPageMatch: true,
+        hasPassword: true,
       }),
     ).toBe(true)
   })
@@ -20,6 +21,7 @@ describe('shouldAutoFill', () => {
         lastAutoFilledSignature: 'entry-a',
         uiExists: true,
         exactPageMatch: true,
+        hasPassword: true,
       }),
     ).toBe(false)
   })
@@ -31,6 +33,7 @@ describe('shouldAutoFill', () => {
         lastAutoFilledSignature: 'entry-a',
         uiExists: false,
         exactPageMatch: true,
+        hasPassword: true,
       }),
     ).toBe(true)
   })
@@ -42,6 +45,7 @@ describe('shouldAutoFill', () => {
         lastAutoFilledSignature: '',
         uiExists: false,
         exactPageMatch: true,
+        hasPassword: true,
       }),
     ).toBe(false)
   })
@@ -53,6 +57,19 @@ describe('shouldAutoFill', () => {
         lastAutoFilledSignature: '',
         uiExists: false,
         exactPageMatch: false,
+        hasPassword: true,
+      }),
+    ).toBe(false)
+  })
+
+  it('does not auto-fill a matching entry without a password', () => {
+    expect(
+      shouldAutoFill({
+        signature: 'entry-a',
+        lastAutoFilledSignature: '',
+        uiExists: false,
+        exactPageMatch: true,
+        hasPassword: false,
       }),
     ).toBe(false)
   })
