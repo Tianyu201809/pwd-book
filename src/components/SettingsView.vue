@@ -367,21 +367,26 @@ async function handleReset(): Promise<void> {
               {{ accountError }}
             </p>
             <UiCard class="settings-card">
-              <div class="row last">
-                <div class="account-rename">
-                  <UiInput
-                    v-model="nextAccountName"
-                    :placeholder="t('account.name')"
-                    @keydown.enter="submitRename"
-                  />
-                  <UiButton
-                    variant="default"
-                    :disabled="!canSaveAccountName || loading"
-                    @click="submitRename"
-                  >
-                    {{ t('common.save') }}
-                  </UiButton>
+              <div class="row last account-name-field">
+                <div class="account-name-editor">
+                  <p class="row-title">
+                    {{ t('account.name') }}
+                  </p>
+                  <div class="account-rename">
+                    <UiInput
+                      v-model="nextAccountName"
+                      :placeholder="t('account.name')"
+                      @keydown.enter="submitRename"
+                    />
+                  </div>
                 </div>
+                <UiButton
+                  variant="default"
+                  :disabled="!canSaveAccountName || loading"
+                  @click="submitRename"
+                >
+                  {{ t('common.save') }}
+                </UiButton>
               </div>
             </UiCard>
             <UiCard class="settings-card account-follow">
@@ -777,6 +782,19 @@ async function handleReset(): Promise<void> {
 
 .account-follow {
   margin-top: 12px;
+}
+
+.account-name-editor {
+  flex: 1;
+  min-width: 0;
+}
+
+.row.account-name-field {
+  align-items: flex-end;
+}
+
+.account-name-editor > .row-title {
+  margin-bottom: 8px;
 }
 
 .account-danger {
