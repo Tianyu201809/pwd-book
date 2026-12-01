@@ -51,10 +51,10 @@ sequenceDiagram
 |--------|--------|------|
 | `ping` | 否 | 版本探测 |
 | `status` | 否 | `{ unlocked, entryCount }` |
-| `matchLogins` | 是 | `{ pageUrl }` → `[{ id, title, username, exactPageMatch }]`，按 hostname 提供候选，不含密码；`exactPageMatch` 比较完整页面地址 |
+| `matchLogins` | 是 | `{ pageUrl }` → `[{ id, title, username, exactPageMatch, hasPassword }]`，按 hostname 提供候选，不含密码明文；`hasPassword` 只表示密码是否非空；`exactPageMatch` 比较完整页面地址 |
 | `getCredential` | 是 | `{ entryId, pageUrl }` → 校验 hostname 后返回密码；`touchEntry` |
 | `listCategories` | 是 | **v1.49.0** `{ categories: [{ id, name }] }`，供弹窗快捷添加 |
-| `createEntry` | 是 | **v1.49.0** `{ entry: { title, url, username, password, note, categoryId } }` → `{ id, title }`；成功后 `notifyVaultDataChanged()` |
+| `createEntry` | 是 | **v1.49.0** `{ entry: { title, url, username, password, note, categoryId } }` → `{ id, title }`；密码可为空（v1.58.0）；成功后 `notifyVaultDataChanged()` |
 
 - **断连**：socket `ECONNRESET` / `EPIPE` 已处理，避免拖垮主进程。
 
@@ -91,10 +91,10 @@ sequenceDiagram
 
 | 文件 | 说明 |
 |------|------|
-| `manifest.json` | MV3；`nativeMessaging`、`activeTab`、`tabs`、`content_scripts`；**v1.46.0** 增加 `icons` 与 `action.default_icon`；**v1.49.0** 扩展版本 1.1.0，增加 `tabs` 以读取当前页标题和网址；**v1.49.1** 扩展版本 1.1.1，修复表单靠改 `style` 显示时无填充条；**v1.57.0** 扩展版本 1.2.0 支持手动填充 |
+| `manifest.json` | MV3；`nativeMessaging`、`activeTab`、`tabs`、`content_scripts`；**v1.46.0** 增加 `icons` 与 `action.default_icon`；**v1.49.0** 扩展版本 1.1.0，增加 `tabs` 以读取当前页标题和网址；**v1.49.1** 扩展版本 1.1.1，修复表单靠改 `style` 显示时无填充条；**v1.57.0** 扩展版本 1.2.0 支持手动填充；**v1.58.0** 扩展版本 1.3.0 跳过空密码自动填充 |
 | `icons/` | 扩展工具栏与弹窗图标 16 / 32 / 48 / 128（**v1.46.0**，与桌面应用同一套图标资源） |
 | `background.js` | `connectNative('com.pwdbook.app')` 转发 |
-| `content.js` | 检测表单、PwdBook 填充条、自定义账号下拉（避免原生 select 触发 MutationObserver 重建）；**v1.15.0** 填充条拖拽与收起；**v1.17.0** `isVisibleFillInput`、受控输入框 `value` setter；**v1.49.1** 属性变更重扫、`localStorage` 容错读写；按全局填充模式控制自动填入与账号切换行为 |
+| `content.js` | 检测表单、PwdBook 填充条、自定义账号下拉（避免原生 select 触发 MutationObserver 重建）；**v1.15.0** 填充条拖拽与收起；**v1.17.0** `isVisibleFillInput`、受控输入框 `value` setter；**v1.49.1** 属性变更重扫、`localStorage` 容错读写；按全局填充模式控制自动填入与账号切换行为；空密码条目仍显示但不会触发自动填充（v1.58.0） |
 | `content.css` | 填充条布局与交互样式（**v1.15.0** 收起态、拖拽光标） |
 | `popup.js` | 连接状态（已连接 / 锁定 / BRIDGE_NOT_RUNNING 等）；**v1.49.0** 快捷添加卡片 |
 | `popup.html` / `popup.css` | 弹窗页头品牌标识（**v1.46.0** 由内联 SVG 改为 `icons/icon-48.png`，显示 24px）；**v1.49.0** 快捷添加入口与表单卡片 |
@@ -111,7 +111,7 @@ sequenceDiagram
 | **拖拽** | 按住标题栏（`.pwdbook-header`，含品牌图标与标题）拖动；松手后写入 `localStorage` 键 `pwdbook-ui-x` / `pwdbook-ui-y`；位置限制在视口内 |
 | **收起** | 标题栏右侧按钮（`.pwdbook-collapse-btn`）切换 `is-collapsed`；收起后隐藏标题文字与填充操作区，仅保留图标与展开按钮 |
 | **持久化** | 同站点 `localStorage`：`pwdbook-ui-collapsed`（`'1'` / `'0'`）；重建 UI（如匹配条目变化）时 `applyUiPreferences` 恢复状态。**v1.49.1** 起经 `storageGet` / `storageSet` 容错读写，存储不可用（沙箱 / opaque origin）时仅跳过偏好，不影响填充 |
-| **自动填充** | v1.54.0 起仅当条目完整地址（协议、主机、路径、查询参数和哈希路由）与当前页面一致时自动填充；同主机的其他条目仍列在填充条中供手动选择。哈希路由变化会重建填充条并重新判断 |
+| **自动填充** | v1.54.0 起仅当条目完整地址（协议、主机、路径、查询参数和哈希路由）与当前页面一致时自动填充；v1.58.0 起还要求密码非空。空密码条目仍列在填充条中供手动选择。哈希路由变化会重建填充条并重新判断 |
 | **切换账号** | 自动模式下，选中另一条目后立刻填充；手动模式下只更新选中账号 |
 | **手动模式** | 仍显示匹配账号和填充条；首次匹配与切换账号不写入表单，点击「填充」才读取凭据并填入 |
 | **模式切换** | 模式全局保存。桌面端在读取凭据前检查当前模式，因此切换后也能保护已打开页面。手动模式只接受带 `fillTrigger: explicit` 的请求，旧扩展需要更新并刷新已打开的页面 |
@@ -126,7 +126,7 @@ sequenceDiagram
 [`BrowserSettingsPanel.vue`](../../src/components/BrowserSettingsPanel.vue)（**设置 → 浏览器**，**v1.33.0** 从安全页拆出）：
 
 - 开关 `browserFillEnabled` → `settingsService` + `syncBrowserBridge()`
-- **填充方式**（v1.57.0）：自动 / 手动全局切换，保存于账号设置；手动模式保留填充条与账号选择，只在点击「填充」时写入。桥接在返回凭据前按当前设置校验，旧标签页也不能因旧模式数据触发自动填充。浏览器扩展需更新至 1.2.0。
+- **填充方式**（v1.57.0）：自动 / 手动全局切换，保存于账号设置；手动模式保留填充条与账号选择，只在点击「填充」时写入。桥接在返回凭据前按当前设置校验，旧标签页也不能因旧模式数据触发自动填充。浏览器扩展需更新至 1.3.0，以支持空密码条目跳过自动填充。
 - **「安装向导」**（**v1.17.0**）→ `BrowserExtensionGuideModal`：6 步（开启开关 → 安装扩展 → 复制 ID → 注册 Host → 重启浏览器 → 解锁使用）；步骤 4 要求 `nativeHostInfo.registered` 才可下一步；`BrowserExtensionGuideVisual` 提供每步示意图。
 - 扩展 ID 输入 + **「注册到 Chrome / Edge」** → IPC `browser:register-native-host`
 - **「打开扩展管理页」** → IPC `shell:open-extensions-page` → [`openBrowserExtensionsPage`](../../src/main/services/browserLaunchService.ts)：Windows 下按已安装浏览器与默认浏览器选择 URL，**写入剪贴板**并返回 `{ copiedUrl }`；Toast 提示用户切换到浏览器粘贴。

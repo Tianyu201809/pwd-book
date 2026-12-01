@@ -15,7 +15,7 @@ App.vue
 │   ├── PanelEdge.vue         # 面板边缘：4px 分割条 + 圆形折叠钮 + 拖拽调宽（v1.17.0；v1.20.0 常驻分割线、Pointer 调宽）
 │   ├── VaultSidebar.vue      # 分类导航、按住拖动排序、分类右键菜单、标签筛选（v1.12.0；v1.14.0 可收缩；v1.17.0 PanelEdge；v1.18.0 pointerdown 立即切换分类）
 │   ├── PasswordList.vue      # 搜索、排序、列表操作；**v1.22.0** 列表/方块布局
-│   └── PasswordDetail.vue    # 条目编辑、图标选择、TOTP（v1.12.0）；附件与自定义字段（**v1.22.0**）；v1.14.0 弹出小窗口；v1.17.0 PanelEdge
+│   └── PasswordDetail.vue    # 条目编辑、图标选择、TOTP（v1.12.0）；附件与自定义字段（**v1.22.0**）；密码可留空（v1.58.0）；v1.14.0 弹出小窗口；v1.17.0 PanelEdge
 ├── SettingsView.vue          # 设置页 Tab 容器（安全 / 邮箱备份 / 剪切板 / 便签 / 浏览器 / 悬浮条 / 回收站 / 外观 / 数据 / 版本更新）
 │   ├── ClipboardSettingsPanel.vue
 │   ├── clipboard/ClipboardGuideModal.vue   # v1.33.0 使用向导

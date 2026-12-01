@@ -4,7 +4,7 @@
 
 ### 密码散落各处、记不住主密码、又不愿把数据交给云端？PwdBook 把保险库留在你的电脑上。
 
-![Version](https://img.shields.io/badge/version-1.57.0-blue?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.58.0-blue?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-%3E%3D20-3c873a?style=flat-square&logo=node.js)
 ![Electron](https://img.shields.io/badge/Electron-35-47848F?style=flat-square&logo=electron)
 ![Vue](https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs)
@@ -39,6 +39,8 @@ npm run dev
 **PwdBook** 是一款 **Electron + Vue 3 + TypeScript** 桌面密码库。所有条目保存在本机 SQLite 数据库中，通过主密码解锁；解锁后的会话密钥用于加密各条目的密码字段，锁定或退出后内存中的会话密钥会被清除。
 
 若你用过 KeePass、Bitwarden 离线库或 1Password 本地 vault，核心思路相同：**主密码 + 本地加密存储**。PwdBook 的差异在于开箱即用的桌面体验、恢复密钥流程，以及可选的加密邮箱灾备。
+
+**v1.58.0** 新增和编辑条目时密码可留空；匹配网页时，空密码条目不会自动填充，但仍可手动选择填充。浏览器扩展升级至 1.3.0。
 
 **v1.57.0** 浏览器设置新增全局自动 / 手动填充模式，手动模式只在点击「填充」后写入，桌面端同时校验当前模式以保护已打开页面。浏览器扩展升级至 1.2.0。
 
@@ -461,11 +463,20 @@ npm run dev
 - **便签**（**v1.38.0**）：标题、正文和便签本名称与密码条目一样经会话密钥加密；锁定后窗口隐藏且内存草稿不得写入明文临时文件。
 - **导出文件**：JSON、CSV、Excel 等导出均可能包含**明文密码**（及 JSON 内嵌的附件字节）；导出前会二次确认（v1.22.0）；勿上传至网盘或聊天工具。
 - **邮箱备份**：ZIP 使用 AES-256 加密，解压密码为主密码；SMTP 凭据经会话密钥加密后存于本地设置。
-- **浏览器自动填充**：扩展仅在保险库解锁时经本机桥接取密；自动填充要求条目网址与当前页面完整地址一致，同主机的其他条目仅供手动选择。支持全局自动 / 手动模式，手动模式需浏览器扩展 1.2.0 或更新版本；`getCredential` 仍校验条目与当前页域名一致。详见 [浏览器扩展](#浏览器扩展chrome--edge)。
+- **浏览器自动填充**：扩展仅在保险库解锁时经本机桥接取密；自动填充要求条目网址与当前页面完整地址一致，同主机的其他条目仅供手动选择。支持全局自动 / 手动模式；空密码条目不会自动填充，需浏览器扩展 1.3.0 或更新版本；`getCredential` 仍校验条目与当前页域名一致。详见 [浏览器扩展](#浏览器扩展chrome--edge)。
 
 ## 版本更新
 
-### v1.57.0（当前）
+### v1.58.0（当前）
+
+完整变更列表见 **[CHANGELOG.md](./CHANGELOG.md#1580---2026-12-01)**。摘要：
+
+| 类别 | 内容 |
+|------|------|
+| 条目 | 新增和编辑条目时密码可留空 |
+| 浏览器填充 | 空密码条目不会在打开网页时自动填充；扩展升级至 1.3.0 |
+
+### v1.57.0
 
 完整变更列表见 **[CHANGELOG.md](./CHANGELOG.md#1570---2026-11-30)**。摘要：
 
