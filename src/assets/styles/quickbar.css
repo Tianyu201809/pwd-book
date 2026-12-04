@@ -74,12 +74,44 @@ body.quickbar-body {
   font-size: 11px;
 }
 
+.quickbar-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .quickbar-detail-fields {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 12px;
   overflow: auto;
+}
+
+.quickbar-copy-entry {
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.quickbar-copy-entry:hover,
+.quickbar-copy-entry--active {
+  color: var(--text-primary);
+  background: var(--accent-subtle);
+  border-color: var(--border-accent);
 }
 
 .quickbar-detail-field {
