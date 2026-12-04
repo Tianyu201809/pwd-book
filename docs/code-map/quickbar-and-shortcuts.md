@@ -6,6 +6,8 @@
 
 **v1.43.0**：便签、剪切板、悬浮窗、主窗口四组启动快捷键都可在对应设置页用 `ShortcutRecorder` 录制更换。校验在 `src/shared/globalAccelerator.ts`，重注册与占用回滚在 `src/main/shortcutRegistration.ts`。
 
+**v1.59.0**：详情卡片标题栏新增「复制到剪贴板」。文本由 `formatEntryForClipboard` 生成，与主列表右键菜单一致，且不按密码的自动清除时限清空剪贴板。上下键导航把该按钮放在字段之前：打开详情仍先选中第一个字段，从第一个字段按 `↑` 选中按钮，`Enter` 复制整条。
+
 ## 模块一览
 
 | 模块 | 路径 | 职责 |
@@ -16,7 +18,7 @@
 | 重注册 | `src/main/shortcutRegistration.ts` | **v1.43.0** `settings:update` 后注册四组快捷键；占用则回滚被改字段 |
 | 录制 UI | `src/components/ShortcutRecorder.vue` | 点击录制、Esc 取消、恢复默认、冲突提示 |
 | 最近打开 | `src/main/services/quickBarRecentService.ts` | 快捷条专用最近列表（与 `last_used_at` 分离） |
-| 快捷条 UI | `src/components/QuickBarApp.vue` | 搜索、最近打开、移除；Enter：程序 → 网址 → 定位主窗口 |
+| 快捷条 UI | `src/components/QuickBarApp.vue` | 搜索、最近打开、移除；Enter：程序 → 网址 → 定位主窗口；**v1.59.0** 详情卡片复制整条 |
 | 样式 | `src/assets/styles/quickbar.css` | 快捷条独立样式（含选中高亮） |
 | 渲染入口 | `src/renderer/quickbar.html` + `quickbar.ts` | 独立 Vue 应用 |
 

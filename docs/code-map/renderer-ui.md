@@ -83,6 +83,7 @@ App.vue
 - 有搜索词时 `filterEntriesBySearch` 过滤（含标题、用户名、网址、备注、分类、标签；v1.12.0 起含 **备注**），上限与最近打开相同（**v1.26.0**）；↑↓ / Enter 经 `launchEntry`：本地程序 → 打开网址 → 否则 `quickBarFocusEntry` 定位主窗口。
 - **v1.26.0** 结果区固定 `max-height` 可滚动；↑↓ 时 `scrollIntoView`。
 - 选中高亮：`.quickbar-result--active`（accent 背景 + 描边）。
+- **v1.59.0** 详情标题栏「复制到剪贴板」调用 `formatEntryForClipboard`，与主列表右键相同。该按钮位于键盘导航序列最前：打开详情仍先选中第一个字段，从第一个字段按 `↑` 选中按钮，`Enter` 复制整条。
 
 ### ClipboardWindowApp.vue（**v1.32.0** / **v1.33.0** / **v1.34.0**）
 
