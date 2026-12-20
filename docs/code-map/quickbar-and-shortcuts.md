@@ -8,6 +8,8 @@
 
 **v1.59.0**：详情卡片标题栏新增「复制到剪贴板」。文本由 `formatEntryForClipboard` 生成，与主列表右键菜单一致，且不按密码的自动清除时限清空剪贴板。上下键导航把该按钮放在字段之前：打开详情仍先选中第一个字段，从第一个字段按 `↑` 选中按钮，`Enter` 复制整条。
 
+**v1.60.0**：展开详情时先通过 `quickbar:set-detail-open` 把窗口加宽到 920px，再渲染详情并 `reportHeight()`。收起时先去掉详情并测高，再把窗口收回到 560px。这样条目较少时，不会在 560px 宽度下把详情字段挤窄折行，测出偏高后再留下底部空白。
+
 ## 模块一览
 
 | 模块 | 路径 | 职责 |
@@ -18,7 +20,7 @@
 | 重注册 | `src/main/shortcutRegistration.ts` | **v1.43.0** `settings:update` 后注册四组快捷键；占用则回滚被改字段 |
 | 录制 UI | `src/components/ShortcutRecorder.vue` | 点击录制、Esc 取消、恢复默认、冲突提示 |
 | 最近打开 | `src/main/services/quickBarRecentService.ts` | 快捷条专用最近列表（与 `last_used_at` 分离） |
-| 快捷条 UI | `src/components/QuickBarApp.vue` | 搜索、最近打开、移除；Enter：程序 → 网址 → 定位主窗口；**v1.59.0** 详情卡片复制整条 |
+| 快捷条 UI | `src/components/QuickBarApp.vue` | 搜索、最近打开、移除；Enter：程序 → 网址 → 定位主窗口；**v1.59.0** 详情卡片复制整条；**v1.60.0** 展开详情先加宽再测高 |
 | 样式 | `src/assets/styles/quickbar.css` | 快捷条独立样式（含选中高亮） |
 | 渲染入口 | `src/renderer/quickbar.html` + `quickbar.ts` | 独立 Vue 应用 |
 
@@ -100,6 +102,7 @@
 | `quickbar:show-main` | send | 显示主窗口（锁定态引导） |
 | `quickbar:focus-entry` | send / 事件 | 快捷条 → 主进程显示主窗口，再广播至主窗口渲染进程定位条目 |
 | `quickbar:resize` | send | 动态高度 |
+| `quickbar:set-detail-open` | invoke | **v1.60.0** 展开时加宽到 920px，收起时回到 560px；渲染进程等待完成后再测高 |
 | `quickbar:shown` | 事件 | 快捷条显示时通知渲染进程刷新 |
 
 `entries:touch` 在更新 `last_used_at` 的同时调用 `recordQuickBarRecentEntry`。

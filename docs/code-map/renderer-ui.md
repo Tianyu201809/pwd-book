@@ -84,6 +84,7 @@ App.vue
 - **v1.26.0** 结果区固定 `max-height` 可滚动；↑↓ 时 `scrollIntoView`。
 - 选中高亮：`.quickbar-result--active`（accent 背景 + 描边）。
 - **v1.59.0** 详情标题栏「复制到剪贴板」调用 `formatEntryForClipboard`，与主列表右键相同。该按钮位于键盘导航序列最前：打开详情仍先选中第一个字段，从第一个字段按 `↑` 选中按钮，`Enter` 复制整条。
+- **v1.60.0** 展开详情时先 `setQuickBarDetailOpen(true)` 加宽窗口，再显示详情并 `reportHeight()`；收起时先隐藏详情并测高，再把窗口收回。避免在窄窗口里测量被挤窄的详情高度。
 
 ### ClipboardWindowApp.vue（**v1.32.0** / **v1.33.0** / **v1.34.0**）
 
@@ -127,13 +128,18 @@ App.vue
 - **剪切板** Tab：`ClipboardSettingsPanel` — 历史开关、默认清理周期、条数上限、持久化、**使用向导**（`ClipboardGuideModal`）、**v1.43.0** `ShortcutRecorder`（默认 `Alt+Shift+O`）。
 - **便签** Tab（**v1.39.0**）：`NotesSettingsPanel` — 管理窗全局快捷键开关；**v1.43.0** 可录制更换，默认 `Alt+Shift+N`。
 - **浏览器** Tab：`BrowserSettingsPanel` — 自动 / 手动填充模式（v1.57.0）、Native Host、**安装向导**（`BrowserExtensionGuideModal` + `BrowserExtensionGuideVisual`）；`openExtensionsPage` → IPC `shell:open-extensions-page`。
-- **悬浮条** Tab：`QuickBarSettingsPanel` — 快捷搜索开关、其下独立的唤起主窗口开关、**v1.43.0**「启动快捷键」里的悬浮窗与主窗口录制、显示条数（5–20 → `quickBarRecentLimit`，悬浮条关闭时休眠）；**v1.56.0** 动物森友会主题的规则卡片允许下拉菜单溢出显示。
+- **悬浮条** Tab：`QuickBarSettingsPanel` — 快捷搜索开关、其下独立的唤起主窗口开关、**v1.43.0**「启动快捷键」里的悬浮窗与主窗口录制、显示条数（5–20 → `quickBarRecentLimit`，悬浮条关闭时休眠）；**v1.56.0** 动物森友会主题的规则卡片允许下拉菜单溢出显示；**v1.60.0** 动物森友会 `UiSelect` 将菜单传送到 `body`，不再依赖卡片溢出。
 - **回收站** Tab：`TrashSettingsPanel` — 保留期限 + 打开回收站。
 - **版本更新** Tab（**v1.44.0**）：当前版本、GitHub Releases 发布列表、自动更新开关、检查/下载进度、重启安装与错误重试；状态由 `update:status-changed` 事件实时同步。
 
 ### UiInput.vue（`components/ui/`）
 
 - 经典模式（v1.13.0）：`$attrs.class` / `$attrs.style` 绑定在外层 `.ui-input-classic-wrap`，避免 `field-row` 等场景下 flex 宽度只作用于内部 `<input>` 导致布局异常。
+
+### UiSelect.vue（`components/ui/`）
+
+- 经典皮肤继续使用原生 `<select>`。
+- **v1.60.0** 动物森友会皮肤改为自定义触发器，菜单 `Teleport` 到 `body`，用 `placeAnimalSelectDropdown`（`animalSelectPosition.ts`）按视口和标题栏下沿定位；空间不够时向上展开，列表过长时在菜单内滚动。
 
 ### EntryListMenu.vue
 
