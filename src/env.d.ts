@@ -172,7 +172,7 @@ declare global {
       quickBarShowMain?: () => void
       quickBarFocusEntry?: (entryId: string) => void
       resizeQuickBar?: (height: number) => void
-      setQuickBarDetailOpen?: (open: boolean) => void
+      setQuickBarDetailOpen?: (open: boolean) => Promise<void>
       onQuickBarShown?: (handler: () => void) => () => void
       onQuickBarFocusEntry?: (handler: (entryId: string) => void) => () => void
       notifyThemeChanged?: () => void

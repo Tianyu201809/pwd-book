@@ -178,7 +178,7 @@ export function registerQuickBarIpc(): void {
       height: nextHeight,
     })
   })
-  ipcMain.on('quickbar:set-detail-open', (_event, open: boolean) => {
+  ipcMain.handle('quickbar:set-detail-open', (_event, open: boolean) => {
     if (!quickBarWindow || quickBarWindow.isDestroyed()) return
     const bounds = quickBarWindow.getBounds()
     const width = open ? QUICK_BAR_DETAIL_WIDTH : QUICK_BAR_WIDTH

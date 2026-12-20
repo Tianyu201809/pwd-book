@@ -272,8 +272,8 @@ export const electronAPI = {
   quickBarFocusEntry: (entryId: string): void =>
     ipcRenderer.send(QUICKBAR_CHANNELS.focusEntry, entryId),
   resizeQuickBar: (height: number): void => ipcRenderer.send(QUICKBAR_CHANNELS.resize, height),
-  setQuickBarDetailOpen: (open: boolean): void =>
-    ipcRenderer.send(QUICKBAR_CHANNELS.setDetailOpen, open),
+  setQuickBarDetailOpen: (open: boolean): Promise<void> =>
+    ipcRenderer.invoke(QUICKBAR_CHANNELS.setDetailOpen, open),
   onQuickBarShown: (handler: () => void): (() => void) => {
     const listener = (): void => handler()
     ipcRenderer.on(IPC_EVENTS.quickBarShown, listener)

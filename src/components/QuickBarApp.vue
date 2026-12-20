@@ -155,19 +155,26 @@ function reportHeight(): void {
   })
 }
 
-function setDetailOpen(open: boolean): void {
-  detailOpen.value = open && Boolean(detailEntry.value)
+async function setDetailOpen(open: boolean): Promise<void> {
+  const nextOpen = open && Boolean(detailEntry.value)
   focusFirstDetailField()
   passwordVisible.value = false
-  if (open) {
+  if (nextOpen) {
+    await window.electronAPI?.setQuickBarDetailOpen?.(true)
+    detailOpen.value = true
     void refreshDetailTotp()
     if (!detailTotpTimer) detailTotpTimer = setInterval(() => void refreshDetailTotp(), 1000)
-  } else if (detailTotpTimer) {
-    clearInterval(detailTotpTimer)
-    detailTotpTimer = null
-    detailTotpCode.value = ''
+  } else {
+    detailOpen.value = false
+    if (detailTotpTimer) {
+      clearInterval(detailTotpTimer)
+      detailTotpTimer = null
+      detailTotpCode.value = ''
+    }
+    reportHeight()
+    await window.electronAPI?.setQuickBarDetailOpen?.(false)
+    return
   }
-  window.electronAPI?.setQuickBarDetailOpen?.(detailOpen.value)
   reportHeight()
 }
 
@@ -276,13 +283,13 @@ function onKeydown(event: KeyboardEvent): void {
   }
   if (event.key === 'ArrowLeft' && detailOpen.value) {
     event.preventDefault()
-    setDetailOpen(false)
+    void setDetailOpen(false)
     inputRef.value?.focus()
     return
   }
   if (event.key === 'ArrowRight' && listItems.value.length) {
     event.preventDefault()
-    setDetailOpen(true)
+    void setDetailOpen(true)
     return
   }
   if (detailOpen.value) {
@@ -317,7 +324,7 @@ let removeShownListener: (() => void) | undefined
 
 watch([query, listItems, showList, showEmpty, unlocked], () => {
   activeIndex.value = 0
-  if (detailOpen.value && !detailEntry.value) setDetailOpen(false)
+  if (detailOpen.value && !detailEntry.value) void setDetailOpen(false)
   passwordVisible.value = false
   reportHeight()
 })
@@ -337,7 +344,7 @@ onMounted(async () => {
     void refreshEntries().then(() => {
       query.value = ''
       activeIndex.value = 0
-      setDetailOpen(false)
+      void setDetailOpen(false)
       reportHeight()
       inputRef.value?.focus()
     })
@@ -507,7 +514,7 @@ onUnmounted(() => {
               <ClipboardCopy :size="14" />
               {{ t('vault.copyData') }}
             </button>
-            <button type="button" class="quickbar-icon-button" :title="t('quickBar.closeDetails')" :aria-label="t('quickBar.closeDetails')" @mousedown.prevent.stop="setDetailOpen(false)">
+            <button type="button" class="quickbar-icon-button" :title="t('quickBar.closeDetails')" :aria-label="t('quickBar.closeDetails')" @mousedown.prevent.stop="void setDetailOpen(false)">
               <ChevronLeft :size="16" />
             </button>
           </div>
